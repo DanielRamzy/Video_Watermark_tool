@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkFlow: watermark your videos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>MarkFlow</h1>
+            <p class="tagline">Add a text watermark to any video, right in your browser. Your footage never leaves your device.</p>
+        </header>
+
+        <div class="workspace">
+            <!-- Settings -->
+            <aside class="inspector">
+                <section class="upload-section step">
+                    <h2 class="step-title"><span class="step-num">1</span>Choose a video</h2>
+                    <label for="video-upload" class="sr-only">Upload video</label>
+                    <input type="file" id="video-upload" accept="video/*">
+                </section>
+
+                <section class="watermark-section">
+                    <div class="step">
+                        <h2 class="step-title"><span class="step-num">2</span>Write your watermark</h2>
+                        <label for="watermark-text" class="sr-only">Watermark text</label>
+                        <input type="text" id="watermark-text" placeholder="Your name or brand" value="Watermark">
+                    </div>
+
+                    <div class="step">
+                        <h2 class="step-title"><span class="step-num">3</span>Style it</h2>
+                        <div class="field field-range">
+                            <label for="font-size">Size</label>
+                            <input type="range" id="font-size" min="10" max="100" value="30">
+                            <span id="font-size-value">30px</span>
+                        </div>
+                        <div class="field field-range">
+                            <label for="opacity">Opacity</label>
+                            <input type="range" id="opacity" min="0" max="100" value="100">
+                            <span id="opacity-value">100%</span>
+                        </div>
+                        <div class="field">
+                            <label for="text-color">Color</label>
+                            <input type="color" id="text-color" value="#ffffff">
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h2 class="step-title"><span class="step-num">4</span>Place it</h2>
+                        <label for="position" class="sr-only">Position</label>
+                        <select id="position">
+                            <option value="drag" selected>Drag to Position</option>
+                            <option value="top-left">Top Left</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="center">Center</option>
+                        </select>
+
+                        <div id="watermark-drag-container" style="display: none;">
+                            <p>Drag the watermark on the preview to move it. This is how it will look:</p>
+                            <div id="draggable-watermark" class="draggable-watermark">Sample Text</div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Monitor + export -->
+            <main class="deck">
+                <section class="preview-section">
+                    <div class="monitor-bar">
+                        <h2>Preview</h2>
+                        <span class="rec">Recording</span>
+                    </div>
+
+                    <div class="monitor">
+                        <div id="video-container">
+                            <label for="video-upload" class="monitor-empty">
+                                <span class="monitor-empty-title">Choose a video to start</span>
+                                <span class="monitor-empty-hint">MP4, MOV or WebM. It stays on your device.</span>
+                            </label>
+                            <video id="video-preview" controls></video>
+                            <canvas id="video-canvas"></canvas>
+                            <div id="watermark-overlay-container"></div>
+                        </div>
+                    </div>
+
+                    <div id="timeline-container" style="display: none;">
+                        <label for="video-timeline" class="sr-only">Timeline</label>
+                        <input type="range" id="video-timeline" min="0" max="100" value="0">
+                        <span id="time-display">00:00 / 00:00</span>
+                    </div>
+                </section>
+
+                <div class="controls">
+                    <button id="process-btn">Add Watermark</button>
+                    <button id="download-btn" disabled>Download Video</button>
+
+                    <div id="progress-container" class="progress" hidden>
+                        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <p id="status-message" class="status" role="status" aria-live="polite"></p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

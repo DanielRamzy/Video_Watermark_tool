@@ -1,0 +1,766 @@
+/* =====================================================================
+   MarkFlow — editing-desk interface
+   Light settings panel + dark "monitor" deck, one signal-amber accent
+   ===================================================================== */
+
+:root {
+    --paper: #E8EAED;      /* page */
+    --panel: #FFFFFF;      /* settings panel */
+    --field: #F3F4F6;      /* input fill */
+    --line: #D5D9DF;       /* light borders */
+    --ink: #16191F;        /* primary text */
+    --ink-2: #555C67;      /* secondary text */
+
+    --deck: #1B1E24;       /* dark monitor deck */
+    --screen: #0D0F13;     /* screen behind the video */
+    --deck-line: #2F343D;
+    --deck-text: #E8EBEF;
+    --deck-muted: #9AA1AC;
+
+    --amber: #FFB01F;      /* title-safe guide amber */
+    --amber-hover: #FFC24D;
+    --amber-ink: #241600;
+    --rec: #FF4D3D;
+
+    --font-ui: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mark: 'Bricolage Grotesque', var(--font-ui);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 36px 24px 48px;
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+.inspector :focus-visible {
+    outline-color: var(--ink);
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------- */
+.app-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+    padding: 0 4px;
+}
+
+h1 {
+    font-family: var(--font-mark);
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+}
+
+.tagline {
+    max-width: 46ch;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+/* ---------------------------------------------------------------------
+   Workspace layout
+   --------------------------------------------------------------------- */
+.workspace {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* ---------------------------------------------------------------------
+   Settings panel (left)
+   --------------------------------------------------------------------- */
+.inspector {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 4px 24px;
+}
+
+.step {
+    padding: 22px 0;
+}
+
+.step + .step,
+.upload-section + .watermark-section .step:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.field {
+    margin-top: 14px;
+}
+
+.field:first-of-type {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-2);
+}
+
+/* Text, file and select fields */
+input[type="file"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 11px 13px;
+    background-color: var(--field);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(255, 176, 31, 0.35);
+    outline: none;
+}
+
+input[type="text"]::placeholder {
+    color: #9AA0A9;
+}
+
+input[type="file"] {
+    padding: 8px;
+    font-size: 14px;
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    margin-right: 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2316191F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* Color picker as a full-width swatch */
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 5px;
+    background: var(--deck); /* dark frame so light colors stay visible */
+    border: 1px solid var(--deck);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 7px;
+}
+
+input[type="color"]::-moz-color-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 7px;
+}
+
+/* Slider rows: label + value on one line, slider underneath */
+.field-range {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 4px;
+}
+
+.field-range label {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+}
+
+.field-range input[type="range"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+#font-size-value,
+#opacity-value {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+/* Sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+}
+
+input:disabled,
+select:disabled {
+    cursor: not-allowed;
+}
+
+/* Drag-mode hint with a live sample of the watermark */
+#watermark-drag-container {
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--deck);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#watermark-drag-container p {
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--deck-muted);
+}
+
+/* ---------------------------------------------------------------------
+   Monitor deck (right)
+   --------------------------------------------------------------------- */
+.deck {
+    background: var(--deck);
+    color: var(--deck-text);
+    border-radius: 18px;
+    padding: 18px 20px 22px;
+}
+
+.preview-section {
+    text-align: center;
+}
+
+.monitor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 2px;
+}
+
+.monitor-bar h2 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--deck-muted);
+}
+
+/* Recording light, only while processing */
+.rec {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 77, 61, 0.45);
+    background: rgba(255, 77, 61, 0.12);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #FFD9D5;
+}
+
+.rec::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rec);
+    animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+.processing .rec {
+    display: inline-flex;
+}
+
+@keyframes rec-pulse {
+    50% { opacity: 0.25; }
+}
+
+/* The screen, framed with viewfinder corner marks */
+.monitor {
+    position: relative;
+    padding: 30px;
+    background: var(--screen);
+    border-radius: 12px;
+}
+
+.monitor::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    z-index: 3;
+    --c: var(--amber);
+    background:
+        linear-gradient(var(--c), var(--c)) left top / 22px 2px,
+        linear-gradient(var(--c), var(--c)) left top / 2px 22px,
+        linear-gradient(var(--c), var(--c)) right top / 22px 2px,
+        linear-gradient(var(--c), var(--c)) right top / 2px 22px,
+        linear-gradient(var(--c), var(--c)) left bottom / 22px 2px,
+        linear-gradient(var(--c), var(--c)) left bottom / 2px 22px,
+        linear-gradient(var(--c), var(--c)) right bottom / 22px 2px,
+        linear-gradient(var(--c), var(--c)) right bottom / 2px 22px;
+    background-repeat: no-repeat;
+    opacity: 0.9;
+}
+
+.processing .monitor::before {
+    --c: var(--rec);
+}
+
+#video-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Empty state: the whole screen is a button to choose a video */
+.monitor-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 360px;
+    margin: 0;
+    border: 1px dashed var(--deck-line);
+    border-radius: 8px;
+    color: var(--deck-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.monitor-empty:hover {
+    border-color: var(--amber);
+    color: var(--deck-text);
+}
+
+.monitor-empty-title {
+    font-family: var(--font-mark);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--deck-text);
+}
+
+.monitor-empty-hint {
+    font-size: 0.88rem;
+}
+
+/* Hide the empty state once a video (or the export preview) is showing */
+#video-container:has(> #video-preview[style*="block"]) .monitor-empty,
+#video-container:has(> #video-canvas[style*="block"]) .monitor-empty {
+    display: none;
+}
+
+#video-preview,
+#video-canvas {
+    max-width: 100%;
+    display: none;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+#video-preview {
+    background-color: #000;
+    position: relative;
+    z-index: 1;
+}
+
+#video-canvas {
+    height: auto;
+}
+
+#watermark-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* The watermark you drag (and the sample in the settings panel) */
+.draggable-watermark {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: move;
+    user-select: none;
+    z-index: 100;
+    font-weight: bold;
+    border: 1px dashed rgba(255, 176, 31, 0.85);
+    pointer-events: auto;
+    font-family: Arial, Helvetica, sans-serif; /* matches the exported font */
+    line-height: 1;
+    white-space: nowrap;
+    touch-action: none; /* lets touch drag work on phones and tablets */
+}
+
+#watermark-drag-container .draggable-watermark {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    cursor: default;
+}
+
+/* Timeline (drag mode) */
+#timeline-container {
+    margin-top: 14px;
+    padding: 0 4px;
+    text-align: left;
+}
+
+#video-timeline {
+    display: inline-block;
+    vertical-align: middle;
+    width: calc(100% - 118px);
+}
+
+#video-timeline::-webkit-slider-runnable-track {
+    background: var(--deck-line);
+}
+
+#video-timeline::-moz-range-track {
+    background: var(--deck-line);
+}
+
+#video-timeline::-webkit-slider-thumb {
+    border-color: var(--deck);
+}
+
+#video-timeline::-moz-range-thumb {
+    border-color: var(--deck);
+}
+
+#time-display {
+    display: inline-block;
+    vertical-align: middle;
+    width: 110px;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--deck-muted);
+}
+
+/* ---------------------------------------------------------------------
+   Export controls
+   --------------------------------------------------------------------- */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--deck-line);
+}
+
+button {
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#process-btn {
+    background: var(--amber);
+    color: var(--amber-ink);
+    border: 1px solid var(--amber);
+}
+
+#process-btn:hover {
+    background: var(--amber-hover);
+    border-color: var(--amber-hover);
+}
+
+#process-btn.is-cancel {
+    background: transparent;
+    color: var(--deck-text);
+    border-color: #4A505A;
+}
+
+#process-btn.is-cancel:hover {
+    border-color: var(--rec);
+}
+
+#download-btn {
+    background: transparent;
+    color: var(--deck-text);
+    border: 1px solid #4A505A;
+}
+
+#download-btn:hover {
+    border-color: var(--deck-text);
+}
+
+#download-btn:disabled,
+#download-btn:disabled:hover {
+    color: #5E646E;
+    border-color: var(--deck-line);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* While processing, only the settings lock; the page stays usable */
+.processing .upload-section,
+.processing .watermark-section {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-basis: 100%;
+    margin-top: 6px;
+}
+
+.progress[hidden] {
+    display: none;
+}
+
+.progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--deck-line);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--amber);
+    transition: width 0.2s linear;
+}
+
+#progress-text {
+    min-width: 44px;
+    text-align: right;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--deck-muted);
+}
+
+.status {
+    flex-basis: 100%;
+    min-height: 1.4em;
+    font-size: 0.9rem;
+    color: var(--deck-muted);
+}
+
+.status:empty {
+    min-height: 0;
+}
+
+.status.is-error {
+    color: #FF8A7A;
+}
+
+.status.is-success {
+    color: #7EE2A0;
+}
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .tagline {
+        text-align: left;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 18px 12px 32px;
+    }
+
+    h1 {
+        font-size: 2.1rem;
+    }
+
+    .inspector {
+        padding: 2px 18px;
+    }
+
+    .deck {
+        padding: 14px 14px 18px;
+    }
+
+    .monitor {
+        padding: 18px;
+    }
+
+    .monitor::before {
+        inset: 7px;
+    }
+
+    .monitor-empty {
+        min-height: 220px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #video-timeline {
+        width: 100%;
+    }
+
+    #time-display {
+        display: block;
+        width: 100%;
+        text-align: right;
+        margin-top: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rec::before {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
