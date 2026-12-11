@@ -4,7 +4,7 @@ Add a text watermark to your videos, right in the browser. No uploads, no accoun
 
 MarkFlow lets you style and place a text watermark on a live preview, then exports a new video with the watermark burned in. Everything runs locally, so your footage never leaves your device.
 
-<!-- Add a screenshot here: ![MarkFlow screenshot](screenshot.png) -->
+![MarkFlow: choose a video, write and style a watermark, then place it on the live preview](docs/screenshot.png)
 
 ## Features
 
@@ -77,4 +77,6 @@ Works best in recent desktop versions of Chrome and Edge. Firefox and Safari may
 
 ## License
 
-MIT. See `LICENSE` for details.
+Copyright (c) 2026 Daniel Ramzy. All rights reserved.
+
+You're welcome to use the tool and read the code, but please don't copy, redistribute or reuse it without permission.
